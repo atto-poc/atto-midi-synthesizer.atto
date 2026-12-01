@@ -41,3 +41,26 @@ Use typed operations, explicit state ownership, bounded queues and replaceable I
 
 Layout: `src/` domain/adapters, `tests/` fixtures, `formal/` models, `bench/` workloads, `docs/` evidence. See [spec](https://github.com/atto-lang/atto-spec) and [POC conformance](https://github.com/atto-poc/atto-poc-conformance).
 <!-- /atto-poc-roadmap-v1 -->
+
+<!-- atto-poc-implementation-v2 -->
+## Detailed implementation design (proposed)
+
+**Components:** MIDI event parser, voice allocator, oscillator bank, audio mixer. Explicit ownership, typed interfaces and bounded queues.
+
+### Algorithm and implementation order
+Use synthetic note-on/off, fixed voice pool and documented voice stealing, sample-accurate envelopes; add maintained MIDI adapter after offline fixture.
+
+### Executable acceptance workload
+Play generated note sequence, compare envelope and frequency oracle, saturate voice pool and verify deterministic voice stealing.
+
+### Formal obligations
+Voice bounds, note lifecycle, finite PCM and deterministic scheduling. Document bounds, assumptions and counterexamples.
+
+### Benchmark
+Voice count, callback jitter, CPU and allocations. Pin source/compiler SHAs, workload and executed runner; measure allocations and peak memory.
+
+### Delivery gates
+1. Deterministic Atto fixture and negative tests.
+2. Actual guest integration and bounded-resource/failure tests.
+3. Formal checks and applicable backend parity; report unsupported and NOT_EXECUTED explicitly. AOT and zero-guest-GC require measured evidence.
+<!-- /atto-poc-implementation-v2 -->
